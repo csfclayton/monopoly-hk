@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+}
+
+body {
+  background: #03090f;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+/* ===== Tabletop Board Frame ===== */
+.board-shell {
+  background:
+    radial-gradient(circle at 18% 14%, rgba(251, 191, 36, 0.22), transparent 34%),
+    radial-gradient(circle at 82% 86%, rgba(16, 185, 129, 0.18), transparent 38%),
+    linear-gradient(155deg, #1a4731 0%, #0d2b1d 52%, #081c13 100%);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(251, 191, 36, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
+}
+
+/* ===== 3D Perspective Stage ===== */
+.board-3d-viewport {
+  perspective: 1450px;
+  perspective-origin: 50% 44%;
+  transition: padding 0.55s ease;
+}
+
+.board-3d-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-3d-active {
+  box-shadow:
+    0 40px 85px rgba(0, 0, 0, 0.72),
+    0 18px 0 #143624,
+    0 20px 0 #0a1f15,
+    0 22px 2px rgba(245, 158, 11, 0.22),
+    inset 0 1px 0 rgba(251, 191, 36, 0.55);
+}
+
+/* 3D Board Extruded Side Walls */
+.board-3d-edge-bottom {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -18px;
+  height: 18px;
+  background: linear-gradient(180deg, #1b4332 0%, #0b2016 70%, #05100b 100%);
+  border-bottom: 2px solid rgba(245, 158, 11, 0.45);
+  border-radius: 0 0 18px 18px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+  pointer-events: none;
+}
+
+.board-3d-edge-right {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: -18px;
+  width: 18px;
+  background: linear-gradient(90deg, #143624 0%, #07170f 100%);
+  border-radius: 0 18px 18px 0;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  pointer-events: none;
+}
+
+.board-3d-edge-left {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -18px;
+  width: 18px;
+  background: linear-gradient(270deg, #143624 0%, #07170f 100%);
+  border-radius: 18px 0 0 18px;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+  pointer-events: none;
+}
+
+.board-3d-edge-top {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -18px;
+  height: 18px;
+  background: linear-gradient(0deg, #1b4332 0%, #0a1d14 100%);
+  border-radius: 18px 18px 0 0;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+  pointer-events: none;
+}
+
+/* 3D Extruded Miniature Houses & Hotels */
+.mini-house-3d {
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(145deg, #34d399 0%, #059669 65%, #065f46 100%);
+  border: 1px solid #a7f3d0;
+  border-radius: 2px;
+  box-shadow:
+    0 3px 0 #064e3b,
+    0 5px 6px rgba(0, 0, 0, 0.45);
+  transform: translateZ(8px);
+}
+
+.mini-hotel-3d {
+  width: 14px;
+  height: 11px;
+  background: linear-gradient(145deg, #fb7185 0%, #e11d48 55%, #881337 100%);
+  border: 1px solid #fde68a;
+  border-radius: 3px;
+  box-shadow:
+    0 4px 0 #4c0519,
+    0 7px 10px rgba(0, 0, 0, 0.55);
+  transform: translateZ(12px);
+}
+
+/* 3D Standing Pawn */
+.token-3d-wrap {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.token-pedestal {
+  box-shadow:
+    0 4px 0 rgba(15, 23, 42, 0.65),
+    0 8px 14px rgba(0, 0, 0, 0.48);
+}
+
+/* 3D Stacked Card Decks */
+.card-deck-3d-chance {
+  box-shadow:
+    0 3px 0 #c2410c,
+    0 6px 0 #9a3412,
+    0 9px 0 #7c2d12,
+    0 14px 18px rgba(0, 0, 0, 0.35);
+  transform: translateZ(10px);
+}
+
+.card-deck-3d-community {
+  box-shadow:
+    0 3px 0 #1d4ed8,
+    0 6px 0 #1e40af,
+    0 9px 0 #1e3a8a,
+    0 14px 18px rgba(0, 0, 0, 0.35);
+  transform: translateZ(10px);
+}
+
+/* ===== True 3D Luxury Ivory Cube Dice ===== */
+.dice-scene {
+  width: 46px;
+  height: 46px;
+  perspective: 340px;
+}
+
+.dice-rest-rig {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.3, 1.08);
+}
+
+.dice-cube-rolling {
+  animation: dice-tumble 0.42s linear infinite;
+}
+
+.dice-2d-rolling {
+  animation: dice-2d-wobble 0.36s ease-in-out infinite;
+}
+
+.dice-face {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #fffefb 0%, #faf5eb 46%, #eae1d1 84%, #d9ceba 100%);
+  border: 1.5px solid #d5cab6;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 5px rgba(105, 92, 68, 0.22);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* Subtle face shading for convincing 3D light direction */
+.dice-face-1 { transform: rotateY(0deg) translateZ(23px); }
+.dice-face-2 { transform: rotateY(90deg) translateZ(23px); filter: brightness(0.95); }
+.dice-face-3 { transform: rotateX(90deg) translateZ(23px); filter: brightness(1.03); }
+.dice-face-4 { transform: rotateX(-90deg) translateZ(23px); filter: brightness(0.89); }
+.dice-face-5 { transform: rotateY(-90deg) translateZ(23px); filter: brightness(0.92); }
+.dice-face-6 { transform: rotateY(180deg) translateZ(23px); filter: brightness(0.94); }
+
+@keyframes dice-tumble {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  50% { transform: rotateX(190deg) rotateY(220deg) rotateZ(95deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+@keyframes dice-2d-wobble {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-5px) rotate(90deg) scale(1.06); }
+  50% { transform: translateY(0) rotate(180deg) scale(0.98); }
+  75% { transform: translateY(-4px) rotate(270deg) scale(1.05); }
+  100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+
+@keyframes token-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-6px) scale(1.12); }
+}
+
+.animate-token-hop {
+  animation: token-hop 0.24s ease-out;
+}
+
+/* ===== Board zoom overlay ===== */
+.board-zoom-overlay {
+  animation: zoom-overlay-in 0.25s ease-out;
+}
+
+.board-zoom-overlay > div {
+  animation: zoom-board-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes zoom-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoom-board-in {
+  from { opacity: 0; transform: scale(0.92) translateY(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Dice click-to-roll affordance */
+.dice-roll-btn {
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.dice-roll-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 10px rgba(251, 191, 36, 0.35));
+}
+
+.dice-roll-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
